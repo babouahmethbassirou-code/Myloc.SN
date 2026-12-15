@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MYLOC.SN — Réservation d'hébergements au Sénégal et en Afrique</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+  <!-- Barre de navigation -->
+  <header class="bg-white shadow-sm sticky top-0 z-10">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="#" class="text-2xl font-extrabold text-emerald-600 tracking-tight">
+        MYLOC<span class="text-amber-500">.SN</span>
+      </a>
+      <nav class="flex items-center space-x-3 text-sm font-medium">
+        <a href="#logements" class="hover:text-emerald-600 hidden sm:inline">Hébergements</a>
+        <button
+          onclick="contacterProprietaire()"
+          class="bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-700 transition"
+        >
+          + Publier un bien
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Bannière principale + Recherche -->
+  <section class="bg-emerald-700 text-white py-12 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-3xl md:text-5xl font-bold mb-4">
+        Trouvez votre hébergement idéal au Sénégal et en Afrique
+      </h1>
+      <p class="text-emerald-100 mb-8 text-base md:text-lg">
+        Hôtels, appartements meublés, villas et maisons. Réservez en 1 clic sur WhatsApp.
+      </p>
+
+      <!-- Formulaire de recherche -->
+      <div class="bg-white p-4 rounded-xl shadow-lg grid grid-cols-1 md:grid-cols-3 gap-3 text-gray-800">
+        <input
+          id="searchCity"
+          type="text"
+          placeholder="Ville (ex: Dakar, Saly, Saint-Louis...)"
+          class="border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-emerald-600"
+        />
+        <select
+          id="searchType"
+          class="border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-emerald-600"
+        >
+          <option value="">Tous les types</option>
+          <option value="Appartement">Appartement</option>
+          <option value="Villa">Villa</option>
+          <option value="Hôtel">Hôtel</option>
+          <option value="Maison">Maison</option>
+        </select>
+        <button
+          onclick="filtrerLogements()"
+          class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-6 rounded-lg transition"
+        >
+          Rechercher
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Liste des hébergements -->
+  <main id="logements" class="max-w-6xl mx-auto px-4 py-10">
+    <h2 class="text-2xl font-bold mb-6">Hébergements disponibles</h2>
+    <div id="gridLogements" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Les cartes s'affichent automatiquement ici -->
+    </div>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="bg-gray-900 text-gray-400 py-8 px-4 text-center text-sm">
+    <p class="font-semibold text-white mb-1">MYLOC.SN</p>
+    <p>© 2026 Plateforme de réservation d'hébergements au Sénégal, en Afrique et dans le monde.</p>
+  </footer>
+
+  <!-- Configuration & Logique JavaScript -->
+  <script>
+    const numeroWhatsApp = "221782763986";
+
+    const logements = [
+      {
+        titre: "Appartement F3 Meublé - Almadies",
+        ville: "Dakar",
+        type: "Appartement",
+        prix: "45 000 FCFA / nuit",
+        equipements: "Wi-Fi • Clim • Groupe électrogène",
+        image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        titre: "Villa avec Piscine Privée",
+        ville: "Saly",
+        type: "Villa",
+        prix: "90 000 FCFA / nuit",
+        equipements: "Piscine • 4 Chambres • Plage à 5 min",
+        image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        titre: "Hôtel Résidence Fleuve",
+        ville: "Saint-Louis",
+        type: "Hôtel",
+        prix: "35 000 FCFA / nuit",
+        equipements: "Petit-déjeuner inclus • Vue fleuve",
+        image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    function reserverWhatsApp(titre, ville, prix) {
+      const message = `Bonjour MYLOC.SN, je souhaite réserver le logement suivant :\n\n🏠 *${titre}*\n📍 Ville : ${ville}\n💰 Tarif : ${prix}\n\nEst-il disponible ?`;
+      const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+
+    function contacterProprietaire() {
+      const message = "Bonjour MYLOC.SN, je suis propriétaire et je souhaite publier mon hébergement sur votre plateforme.";
+      const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+
+    function afficherLogements(liste) {
+      const container = document.getElementById("gridLogements");
+      if (liste.length === 0) {
+        container.innerHTML = `<p class="text-gray-500 col-span-3">Aucun logement trouvé pour cette recherche.</p>`;
+        return;
+      }
+      container.innerHTML = liste.map(item => `
+        <div class="bg-white rounded-xl shadow hover:shadow-md transition overflow-hidden flex flex-col justify-between">
+          <div>
+            <img src="${item.image}" alt="${item.titre}" class="w-full h-48 object-cover" />
+            <div class="p-5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2 py-1 rounded">
+                ${item.ville} • ${item.type}
+              </span>
+              <h3 class="text-lg font-bold mt-2">${item.titre}</h3>
+              <p class="text-sm text-gray-500 mt-1">${item.equipements}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <div class="border-t pt-3 flex justify-between items-center gap-2">
+              <span class="font-bold text-gray-900 text-sm sm:text-base">${item.prix}</span>
+              <button
+                onclick="reserverWhatsApp('${item.titre.replace(/'/g, "\\'")}', '${item.ville}', '${item.prix}')"
+                class="text-sm bg-green-600 hover:bg-green-700 text-white font-semibold px-3 py-2 rounded-lg transition"
+              >
+                Réserver (WhatsApp)
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function filtrerLogements() {
+      const ville = document.getElementById("searchCity").value.toLowerCase();
+      const type = document.getElementById("searchType").value;
+
+      const resultats = logements.filter(item => {
+        const matchVille = item.ville.toLowerCase().includes(ville);
+        const matchType = type === "" || item.type === type;
+        return matchVille && matchType;
+      });
+
+      afficherLogements(resultats);
+    }
+
+    afficherLogements(logements);
+  </script>
+</body>
+</html>
